@@ -21,6 +21,7 @@ import type {
   JoinSecureVaultOptions,
   SeedphraseValidation,
 } from './seedphrase/types'
+import { DiscoveryService } from './services/DiscoveryService'
 import { FastSigningService } from './services/FastSigningService'
 import { FastVaultFromSeedphraseService } from './services/FastVaultFromSeedphraseService'
 import { JoinSecureVaultService } from './services/JoinSecureVaultService'
@@ -943,6 +944,25 @@ export class Vultisig extends UniversalEventEmitter<SdkEvents> {
    */
   get wasmProvider() {
     return this.context.wasmProvider
+  }
+
+  /**
+   * Get the discovery service for querying available markets
+   *
+   * @example
+   * ```typescript
+   * // List available Rujira markets
+   * const markets = await sdk.discovery.listMarkets({ limit: 10 })
+   *
+   * // Check if RUNE/USDC pair exists
+   * const exists = await sdk.discovery.hasMarket('RUNE', 'USDC')
+   *
+   * // Get all trading pairs for BTC
+   * const btcPairs = await sdk.discovery.getMarketsForAsset('BTC')
+   * ```
+   */
+  get discovery(): DiscoveryService {
+    return new DiscoveryService()
   }
 
   // === STATIC UTILITY METHODS ===

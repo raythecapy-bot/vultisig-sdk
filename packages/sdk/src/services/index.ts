@@ -22,3 +22,7 @@ export { SecureVaultCreationService } from './SecureVaultCreationService'
 export { FastVaultFromSeedphraseService } from './FastVaultFromSeedphraseService'
 export { JoinSecureVaultService } from './JoinSecureVaultService'
 export { SecureVaultFromSeedphraseService } from './SecureVaultFromSeedphraseService'
+
+// Discovery Services
+export { DiscoveryService } from './DiscoveryService'
+export type { FetchRujiraMarketsOptions, RujiraMarket } from './DiscoveryService'

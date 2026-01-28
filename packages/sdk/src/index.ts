@@ -156,3 +156,11 @@ export { SEEDPHRASE_WORD_COUNTS, validateSeedphrase } from './seedphrase'
 // QR payload parsing (for programmatic multi-device coordination)
 export type { ParsedKeygenQR } from './utils/parseKeygenQR'
 export { parseKeygenQR } from './utils/parseKeygenQR'
+
+// ============================================================================
+// PUBLIC API - Discovery Services
+// ============================================================================
+
+// Market discovery (Rujira FIN DEX)
+export { DiscoveryService } from './services/DiscoveryService'
+export type { FetchRujiraMarketsOptions, RujiraMarket } from './services/DiscoveryService'
